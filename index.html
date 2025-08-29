@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kababjees Clone</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      /* Navbar Customization */
+      .navbar {
+        background: rgba(0, 0, 0, 0.6); 
+      }
+      .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: bold;
+        font-family: "Segoe Script", cursive;
+        color: red;
+      }
+      .nav-link {
+        color: white;
+        font-weight: 700;
+      }
+      .nav-link:hover {
+        color: #f2d0a4;
+      }
+      /* Hero Section */
+      .hero-section {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+      }
+      .video-container {
+        position: fixed;
+        top: 0; 
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+      }
+      .video-container iframe {
+        position: absolute;
+        top: 50%; 
+        left: 50%;
+        width: 120%; 
+        height: 120%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+      .hero-overlay {
+        position: absolute;
+        top: 0; 
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.4);
+        z-index: 0;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      /* call section */
+     .call-section {
+  background: url('https://kababjees.com/images/16.jpg') no-repeat center center/cover; /* yahan apni dusri image ka link lagana */
+  padding: 100px 20px;
+  position: relative;
+}
+
+.call-section::before {
+  content: "";
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.8); /* black overlay */
+}
+
+.call-section .container {
+  position: relative;
+  z-index: 1;
+}
+/* .bank-discount*/
+.bank-discounts .card {
+  border: none;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.bank-discounts .card:hover {
+  transform: translateY(-10px);
+}
+
+.bank-discounts h2 {
+  font-weight: bold;
+}
+
+.bank-discounts p {
+  font-size: 1.1rem;
+}
+
+/* gallery-section */
+.gallery-section .card {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+
+.gallery-section .card:hover {
+  transform: scale(1.05);
+}
+
+.gallery-section img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1); /* white arrows */
+}
+
+/* feedback section */
+.feedback-section {
+  padding: 7rem 0;
+  color: white;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,1.0)),
+              url('https://kababjees.com/images/back3.jpg') no-repeat center center/cover;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: red;
+    font-family: "Segoe Script", cursive;
+}
+
+.customer-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.customer-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: yellowgreen;
+}
+
+.customer-text {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 1.2rem;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: invert(1); /* arrows white */
+}
+
+/* location section */
+.locations {
+  background-color: black;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.locations-heading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 2.5rem;
+  position: relative;
+  display: inline-block;
+}
+
+.location {
+  margin-bottom: 2rem;
+}
+
+.location a {
+  text-decoration: none;
+  display: block;
+  color: white;
+}
+
+.location-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border: 3px solid white;
+  border-radius: 10px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.location-img:hover {
+  transform: scale(1.05);
+  border-color: red;
+}
+
+.location-title {
+  margin-top: 0.8rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: white;
+  transition: color 0.3s ease;
+}
+
+.location a:hover .location-title {
+  color: red;
+}
+.block-item a {
+  text-decoration: none;
+  color: white;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.block-item a:hover {
+  transform: translateY(-6px);
+  color: red;
+}
+
+.block-item a i,
+.block-item a h5 {
+  transition: color 0.3s ease;
+}
+
+.block-item a:hover i,
+.block-item a:hover h5 {
+  color: red;
+}
+/*footer section*/
+.footer-last {
+  background: url("https://kababjees.com/images/sac1.jpg") no-repeat center center/cover;
+  position: relative;
+  color: white;
+}
+
+.footer-last .overlay {
+  background: rgba(0,0,0,0.7);
+  width: 100%;
+  height: 100%;
+  padding: 60px 0 30px;
+}
+
+.footer-last h3 {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  border-bottom: 2px solid red;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.footer-last p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+  margin-bottom: 10px;
+}
+
+.footer-last .row:last-child p {
+  font-size: 13px;
+  color: #aaa;
+}
+    </style>
+  </head>
+  <body>
+    
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container-fluid">
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-between" id="mainNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Menu</a></li>
+          </ul>
+
+          <a class="navbar-brand mx-lg-5" href="#"><img src="https://kababjeesfriedchicken.com/assets/images/Fried-Chicken-icon.png" alt="Kababjees Logo" style="height: 40px;"> kababjees</a>
+
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#">Deals</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Locations</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Hero Section Start -->
+    <section class="hero-section">
+      <!-- Background Video -->
+      <div class="video-container">
+        <iframe 
+          src="https://www.youtube.com/embed/lUuR8jyBsXI?start=10&autoplay=1&mute=1&controls=0&showinfo=0&loop=1&playlist=lUuR8jyBsXI" 
+          frameborder="0" 
+          allow="autoplay; encrypted-media" 
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content d-flex justify-content-center align-items-center h-100 text-white text-center">
+        <h1 class="display-3 fw-bold">Welcome to Kababjees</h1>
+      </div>
+    </section>
+    <!-- Hero Section End -->
+
+<!-- About Us Section-->
+<section id="about" class="py-5" 
+  style="background: url('https://kababjees.com/images/back1.jpg') no-repeat center center/cover;">
+
+  <div class="container">
+    <div class="row align-items-center bg-white bg-opacity-75 p-4 rounded shadow">
+      
+     
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h2 class="display-5 fw-bold text-danger" style="color: black;">About Us</h2>
+        <p class="lead mt-3">
+          Welcome to Kababjees! We serve premium quality food with rich taste 
+          and unforgettable experiences. Our restaurants are designed to give you 
+          comfort and elegance while enjoying delicious meals.
+        </p>
+        <p>
+          With our unique recipes and exceptional service, Kababjees has become 
+          a favorite dining spot for families and friends alike. We promise to 
+          make your moments special.
+        </p>
+        <a href="#menu" class="btn btn-danger btn-lg mt-3">Explore Menu</a>
+      </div>
+
+      <!-- Right Image -->
+      <div class="col-lg-6 text-center">
+        <img src="https://kababjees.com/images/highway%20pic1.jpg" 
+             alt="Kababjees Restaurant" 
+             class="img-fluid rounded shadow">
+      </div>
+
+    </div>
+  </div>
+  <!-- Our Speciality Section -->
+<section id="speciality" class="py-5 text-center">
+  <div class="container">
+    <h2 class="display-5 fw-bold text-danger mb-4 text-red">Our Speciality</h2>
+<p class="mb-5 text-white">Some of our special dishes:</p>
+    <div class="row g-4">
+
+      <!-- Item 1 -->
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <img src="https://kababjees.com/images/pic%205.jpg" class="card-img-top" alt="Special Dish 1">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Chicken Handi</h5>
+            <p class="card-text">Rich & creamy handi cooked with authentic spices.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <img src="https://kababjees.com/images/pic%206.jpg" class="card-img-top" alt="Special Dish 2">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Seekh Kebabs</h5>
+            <p class="card-text">Juicy, spicy, and grilled to perfection.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="col-md-4">
+        <div class="card shadow h-100">
+          <img src="https://kababjees.com/images/pic1.jpg" class="card-img-top" alt="Special Dish 2">
+          <div class="card-body">
+            <h5 class="card-title text-danger">Beef Burger</h5>
+            <p class="card-text">Juicy, melted cheese, and flavorful.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call Now Section -->
+<section class="call-section text-white text-center">
+  <div class="container">
+    <h2 class="display-4 fw-bold mb-4">Call Now</h2>
+    <p class="lead mb-4">Place your order or book your table now!</p>
+    <a href="tel:021-342-2678" class="btn btn-danger btn-lg px-5 py-3">021-342-2678</a>
+  </div>
+</section>
+
+<!-- Bank Discounts Section Start -->
+<section class="bank-discounts py-5 text-white text-center" style="background-image: url('https://kababjees.com/images/16.jpg'); background-size: cover; background-position: center;">
+  <div class="container">
+    <h2 class="mb-4">Bank Discount Offers</h2>
+    <p class="mb-5">All discounts are applicable in Karachi, Lahore & Hyderabad</p>
+
+    <div class="row g-4 justify-content-center">
+      <!-- 1st Bank -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card bg-dark bg-opacity-75 text-center p-4 h-100">
+          <img src="https://kababjees.com/images/adamjeee-bnk-new.jpg" class="card-img-top mx-auto mb-3" style="width:300px;" alt="Bank 1">
+          <h5 class="card-title" style="color: aliceblue;">20% OFF</h5>
+          <p class="card-text" style="color: aliceblue;">Valid till: 30th Sep</p>
+        </div>
+      </div>
+
+      <!-- 2nd Bank -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card bg-dark bg-opacity-75 text-center p-4 h-100">
+          <img src="https://kababjees.com/images/discount-3.jpeg" class="card-img-top mx-auto mb-3" style="width: 300px;" alt="Bank 2">
+          <h5 class="card-title" style="color: aliceblue;">25% OFF</h5>
+          <p class="card-text" style="color: aliceblue;">Valid till: 31st Oct</p>
+        </div>
+      </div>
+
+      <!-- 3rd Bank -->
+      <div class="col-lg-4 col-md-6">
+        <div class="card bg-dark bg-opacity-75 text-center p-4 h-100">
+          <img src="https://kababjees.com/images/discount-11.jpeg" class="card-img-top mx-auto mb-3" style="width:300px;" alt="Bank 3">
+          <h5 class="card-title" style="color: aliceblue;">15% OFF</h5>
+          <p class="card-text" style="color: aliceblue;">Valid till: 15th Sep</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="order-online-link" class="btn btn-warning btn-lg mt-5">Order Online</a>
+  </div>
+</section>
+           <!-- gallery section -->
+<section class="gallery-section py-5" style="background-color: #000;">
+  <div class="container">
+    <h2 class="text-white text-center mb-4">Gallery</h2>
+
+    <div id="galleryCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+
+        <!-- image 1-->
+        <div class="carousel-item active">
+          <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+              <div class="card bg-dark bg-opacity-75 p-2">
+                <img src="https://kababjees.com/images/2nd%20page%20pic%201.jpg" class="card-img-top" alt="Gallery Image 1">
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="card bg-dark bg-opacity-75 p-2">
+                <img src="https://kababjees.com/images/2nd%20page%20pic%202.jpg" class="card-img-top" alt="Gallery Image 2">
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="card bg-dark bg-opacity-75 p-2">
+                <img src="https://kababjees.com/images/2nd%20page%20pic%203.jpg" class="card-img-top" alt="Gallery Image 3">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- image 2 -->
+        <div class="carousel-item">
+          <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+              <div class="card bg-dark bg-opacity-75 p-2">
+                <img src="https://kababjees.com/images/2nd%20page%20pic%204.jpg" class="card-img-top" alt="Gallery Image 4">
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="card bg-dark bg-opacity-75 p-2">
+                <img src="https://kababjees.com/images/2nd%20page%20pic%205.jpg" class="card-img-top" alt="Gallery Image 5">
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <div class="card bg-dark bg-opacity-75 p-2">
+                <img src="https://kababjees.com/images/2nd%20page%20pic%201.jpg" class="card-img-top" alt="Gallery Image 6">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Feedback Section -->
+<section class="feedback-section">
+  <div class="container">
+    <h2 class="section-title">kababjees</h2>
+    
+    <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner text-center">
+        
+        <div class="carousel-item active">
+          <img src="customer1.jpg" class="customer-img" alt="Customer 1">
+          <h5 class="customer-name">faryal</h5>
+          <p class="customer-text">"The ambiance of the restaurant is also pleasant, making it a suitable place to enjoy a meal with family or friends. The service quality is generally good."</p>
+        </div>
+        
+        <div class="carousel-item">
+          <img src="customer2.jpg" class="customer-img" alt="Customer 2">
+          <h5 class="customer-name">sana</h5>
+          <p class="customer-text">"In terms of pricing, Kababjees can be a bit expensive, but considering the quality of food and service, it is worth it."</p>
+        </div>
+        
+        <div class="carousel-item">
+          <img src="customer3.jpg" class="customer-img" alt="Customer 3">
+          <h5 class="customer-name">Ali</h5>
+          <p class="customer-text">"Absolutely loved the grilled chicken! The flavors were spot on, and the service was impeccable. Will definitely come back."</p>
+        </div>
+        
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#feedbackCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- Locations Section -->
+
+<section class="locations">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 text-center">
+        <h2 class="locations-heading">Our Locations</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-3 location">
+        <a href="https://maps.google.com/?q=Kababjees+Do+Darya" target="_blank">
+          <img src="https://kababjees.com/images/dodarya1.jpg" alt="Do Darya" class="location-img">
+          <h5 class="location-title">Do Darya</h5>
+        </a>
+      </div>
+      <div class="col-md-3 location">
+        <a href="https://maps.google.com/?q=Kababjees+Shaheed+e+Millat" target="_blank">
+          <img src="https://kababjees.com/images/s9millat%20pic1.jpg" alt="Shaheed-e-Millat" class="location-img">
+          <h5 class="location-title">Shaheed-e-Millat</h5>
+        </a>
+      </div>
+      <div class="col-md-3 location">
+        <a href="https://maps.google.com/?q=Kababjees+Highway" target="_blank">
+          <img src="https://kababjees.com/images/highway%20pic2.jpg" alt="Highway" class="location-img">
+          <h5 class="location-title">Highway</h5>
+        </a>
+      </div>
+      <div class="col-md-3 location">
+        <a href="https://maps.google.com/?q=Kababjees+Falcon+Malir" target="_blank">
+          <img src="https://kababjees.com/images/download.jpg" alt="Falcon Malir" class="location-img">
+          <h5 class="location-title">Falcon Malir</h5>
+        </a>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-6 location">
+        <a href="https://maps.google.com/?q=Kababjees+Hyderabad" target="_blank">
+          <img src="https://kababjees.com/images/hyderabad%202.jpg" alt="Hyderabad" class="location-img">
+          <h5 class="location-title">Hyderabad</h5>
+        </a>
+      </div>
+      <div class="col-md-6 location">
+        <a href="https://maps.google.com/?q=Kababjees+Lahore" target="_blank">
+          <img src="https://kababjees.com/images/lahore.jpg" alt="Lahore" class="location-img">
+          <h5 class="location-title">Lahore</h5>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- 
+     footer section -->
+   <section class="footer-last text-white">
+  <div class="overlay">
+    <div class="container py-5">
+      <div class="row">
+
+        <!-- Column 1 -->
+        <div class="col-md-3 mb-4">
+          <h3>About Us</h3>
+          <p>
+            We welcome you to explore our taste of the world, in continental and Chinese delights and that's even before you get to the variety and excellence of our barbecue grill. With warm service rarely experienced, it is a perfect place of rejoice with family.
+          </p>
+          <p>
+            Now with our network of branches across the city of lights, it is possible to experience the magic whilst collecting memories much closer to home. Call 111-666-111 for more information.
+          </p>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="col-md-3 mb-4">
+          <h3>Contact Us</h3>
+          <p>Email: marketing@kababjees.com</p>
+          <p>Phone: 021 111 666 111</p>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="col-md-3 mb-4">
+          <h3>Work Time</h3>
+          <p><strong>Do Darya</strong><br>Mon - Sun: 06:00PM - 01:00AM</p>
+          <p><strong>Shaheed-e-Millat</strong><br>Mon - Sun: 06:00PM - 01:00AM</p>
+          <p><strong>Highway</strong><br>Mon - Sun: 06:00PM - 01:00AM</p>
+          <p><strong>Falcon</strong><br>Mon - Sun: 06:00PM - 01:00AM</p>
+          <p><strong>Hyderabad</strong><br>Mon - Sun: 06:00PM - 01:00AM</p>
+          <p><strong>Lahore</strong><br>Mon - Sun: 05:00PM - 01:00AM</p>
+        </div>
+
+        <!-- Column 4 -->
+        <div class="col-md-3 mb-4">
+          <h3>Locations</h3>
+          <p>Falcon</p>
+          <p>Hyderabad</p>
+          <p>Lahore</p>
+          <p>Karachi</p>
+          <p>Islamabad</p>
+          <p>Do Darya</p>
+        </div>
+
+      </div>
+
+      <!-- Copyright Row -->
+      <div class="row">
+        <div class="col-12 text-center mt-4">
+          <p class="mb-0">&copy; 2025 Kababjees. All Rights Reserved.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+  
